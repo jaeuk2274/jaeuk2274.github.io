@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>최재욱 | Server &amp; Platform Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #6b7280;
+      --accent: #2563eb;
+      --accent-light: #dbeafe;
+      --border: #e5e7eb;
+      --border-dash: #d1d5db;
+      --section-gap: 56px;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      padding: 60px 24px 120px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    .header { margin-bottom: var(--section-gap); }
+
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+
+    .pdf-download {
+      flex: 0 0 auto;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      padding: 9px 14px;
+      font: 600 0.82rem 'Noto Sans KR', sans-serif;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .pdf-download:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+    .header-name {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .header-title {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 4px;
+      font-size: 0.875rem;
+    }
+
+    .header-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 3px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .header-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ── Section ── */
+    section { margin-bottom: var(--section-gap); }
+
+    .section-title {
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Intro ── */
+    .intro p { color: #374151; margin-bottom: 12px; }
+    .intro p:last-of-type { margin-bottom: 0; }
+
+    .highlight-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+      padding: 0;
+    }
+
+    .highlight-grid li {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 14px 16px;
+      color: #374151;
+      font-size: 0.85rem;
+      line-height: 1.65;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .highlight-grid strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .intro-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .intro-updated {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .intro-signature {
+      font-family: 'Parisienne', cursive;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: #9ca3af;
+      line-height: 1;
+    }
+
+    /* ── Timeline (experience / education) ── */
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0 24px;
+      margin-bottom: 40px;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding-top: 3px;
+      line-height: 1.6;
+    }
+
+    .timeline-org { font-size: 1rem; font-weight: 700; margin-bottom: 2px; }
+
+    .timeline-role { font-size: 0.87rem; color: var(--text-muted); margin-bottom: 8px; }
+
+    .timeline-desc { font-size: 0.88rem; color: #4b5563; }
+
+    .timeline-desc ul { padding-left: 16px; margin-top: 6px; }
+
+    .timeline-desc ul li { margin-bottom: 4px; }
+
+    /* ── Project entries inside company block ── */
+    .experience-item { display: block; margin-bottom: 0; }
+    .experience-item .timeline-body { min-width: 0; }
+    .experience-item .timeline-org { font-size: 1.15rem; }
+    .experience-item .timeline-role { margin-bottom: 10px; }
+
+    .project-entries {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+    }
+
+    .project-entry {
+      min-width: 0;
+      margin: 0;
+      padding: 22px 24px;
+      border: 1px solid #d9e2f1;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(15, 40, 80, .035);
+    }
+
+    .project-entry:first-child { border-color: #b8ceff; }
+    .project-entry:last-child { margin-bottom: 0; }
+
+    .pe-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      margin-bottom: 12px;
+    }
+
+    .pe-kicker {
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      line-height: 1.5;
+    }
+
+    .pe-name { font-size: 1.08rem; font-weight: 700; line-height: 1.5; }
+
+    .pe-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .pe-list {
+      padding-left: 16px;
+      margin-bottom: 8px;
+      font-size: 0.87rem;
+      color: #4b5563;
+    }
+
+    .pe-list:last-child { margin-bottom: 0; }
+    .pe-list li { margin-bottom: 4px; }
+    .pe-list li:last-child { margin-bottom: 0; }
+    .pe-list li strong { color: #1f2937; }
+
+    /* ── Project tech tags ── */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      font-weight: 500;
+      background: #f0f6ff;
+      border: 1px solid #dbeafe;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84em;
+      background: #f3f4f6;
+      color: #1f2937;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* ── Skills ── */
+    .skill-group {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 10px 24px;
+      margin-bottom: 12px;
+      align-items: start;
+    }
+
+    .skill-group:last-of-type { margin-bottom: 0; }
+
+    .skill-category { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); padding-top: 3px; }
+
+    .skill-items { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .skill-tag {
+      font-size: 0.82rem;
+      padding: 2px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: #374151;
+      background: #fff;
+    }
+
+    .skill-tag.primary {
+      border-color: #b8ceff;
+      background: #f0f6ff;
+      color: #1e40af;
+      font-weight: 500;
+    }
+
+    .skill-note {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-left: 3px solid #93c5fd;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.81rem;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    /* ── Cert / Award ── */
+    .simple-list { list-style: none; }
+
+    .simple-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      gap: 12px;
+    }
+
+    .simple-list li:last-child { border-bottom: none; }
+
+    .simple-list .sl-label { color: var(--text); }
+
+    .simple-list .sl-sub { font-size: 0.8rem; color: var(--text-muted); }
+
+    .simple-list .sl-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── Two-col sections ── */
+    .two-col-sections {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 48px;
+    }
+
+    .project-count {
+      width: 100%;
+      background: var(--accent-light);
+      border: 1px solid #b8ceff;
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-bottom: 24px;
+      color: var(--accent);
+      font-size: .83rem;
+      font-weight: 600;
+    }
+
+    /* ── Complete career timeline ── */
+    .career-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .career-heading .section-title { flex: 1; }
+    .career-company { color: var(--text-muted); font-size: .76rem; white-space: nowrap; margin-bottom: 24px; }
+    .career-group { margin: 0 0 32px; }
+    .career-group:last-child { margin-bottom: 0; }
+    .career-group-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 16px; font-size: 1rem; }
+    .career-group-title span { color: var(--text-muted); font-size: .76rem; font-weight: 400; }
+    .career-list { margin-left: 8px; }
+    .career-row { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 14px; position: relative; padding: 0 0 17px 24px; margin-left: 0; border-left: 2px solid #dbe7fb; }
+    .career-row:last-child { padding-bottom: 0; border-left-color: transparent; }
+    .career-row::before { content: ""; position: absolute; width: 12px; height: 12px; left: -7px; top: 3px; border: 2px solid #9bbcff; border-radius: 50%; background: #4f83f5; box-shadow: 0 0 0 3px #fff; }
+    .career-date { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: .73rem; font-weight: 600; line-height: 1.6; }
+    .career-project { color: #172033; font-size: .91rem; font-weight: 700; line-height: 1.5; }
+    .career-project a { color: inherit; text-decoration: none; border-bottom: 1px dashed #9bbcff; }
+    .career-project a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .career-impact { color: #64748b; font-size: .78rem; font-weight: 400; line-height: 1.6; margin-top: 2px; }
+
+    /* ── Hover image preview ── */
+    .preview-trigger { position: relative; display: inline-block; }
+    .preview-card {
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 10px);
+      z-index: 100;
+      width: 420px;
+      max-width: min(420px, 80vw);
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid #d9e2f1;
+      border-radius: 10px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      pointer-events: none;
+    }
+    .preview-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    .preview-card-caption {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .preview-trigger:hover .preview-card,
+    .preview-trigger:focus-within .preview-card {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      body { padding: 40px 18px 80px; }
+      .header-top { align-items: flex-start; }
+      .header-name { font-size: 1.8rem; }
+
+      .highlight-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+      .timeline-period { font-size: 0.72rem; }
+      .project-entry { padding: 18px 16px; }
+      .pe-name { font-size: 1rem; }
+
+      .skill-group { grid-template-columns: 1fr; gap: 6px; }
+      .two-col-sections { grid-template-columns: 1fr; }
+
+      .career-heading { display: block; }
+      .career-company { margin-top: -14px; }
+      .career-group-title { align-items: flex-start; flex-direction: column; gap: 0; }
+      .career-row { grid-template-columns: 1fr; gap: 1px; padding-bottom: 14px; }
+      .career-date { font-size: .7rem; }
+      .preview-card { display: none; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 11mm; }
+      body { padding: 0; font-size: 9.5pt; line-height: 1.62; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { max-width: none; }
+      .pdf-download { display: none !important; }
+      .preview-card { display: none !important; }
+      .header { margin-bottom: 28px; }
+      section { margin-bottom: 24px; }
+      .section-title { margin-bottom: 14px; padding-bottom: 8px; break-after: avoid; }
+      .project-count { margin-bottom: 12px; padding: 7px 14px; break-after: avoid; }
+      .project-entries { margin-top: 10px; padding-top: 10px; gap: 12px; }
+      .project-entry { padding: 13px 18px; border-radius: 12px; }
+      .pe-header { margin-bottom: 7px; }
+      .pe-list { font-size: 0.825rem; line-height: 1.54; margin-bottom: 6px; }
+      .pe-list:last-child { margin-bottom: 0; }
+      .pe-list li { margin-bottom: 3px; }
+      .pe-list li:last-child { margin-bottom: 0; }
+      .tag-list { margin-top: 7px; padding-top: 7px; gap: 4px; }
+      .tag { font-size: 0.66rem; padding: 1px 6px; }
+      .career-group { margin-bottom: 18px; }
+      .career-row { padding-bottom: 9px; }
+      .skill-group { margin-bottom: 7px; }
+      .simple-list li { padding: 5px 0; }
+      .skill-note { margin-top: 8px; padding: 8px 12px; font-size: 0.78rem; }
+      .section-title, .project-count, .project-entry, .timeline-item, .career-row, .highlight-grid li, .skill-group, .skill-note, .two-col-sections, .etc-section { break-inside: avoid; }
+      .career-history { break-before: page; }
+      .career-heading, .career-group-title { break-after: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="header-top">
+      <div>
+        <h1 class="header-name">최재욱</h1>
+        <p class="header-title">서버 · 플랫폼 개발자 (Server &amp; Platform Developer) · Java/Spring · 정산·회계·세무 · 통합 MCP/API·AX 플랫폼 · <span style="white-space:nowrap;">포스코DX</span></p>
+      </div>
+      <button class="pdf-download" type="button" onclick="window.print()" aria-label="이력서를 PDF로 다운로드">PDF 다운로드</button>
+    </div>
+    <div class="header-links">
+      <a href="mailto:jaeuk2274@gmail.com">jaeuk2274@gmail.com</a>
+      <a href="https://github.com/jaeuk2274" target="_blank">GitHub</a>
+    </div>
+  </header>
+
+  <!-- ── Introduce ── -->
+  <section class="intro">
+    <h2 class="section-title">Introduce</h2>
+    <p>포스코DX에서 Java·Spring 기반으로 급여·정산·회계·세무·제조 등 10여 개 핵심 엔터프라이즈 시스템을 설계·개발·운영했습니다. 100여 개 수당·공제와 30여 종 교대 패턴이 얽힌 급여 정산 엔진, 연구·MES·SAP ERP 통합 정산, 국세청·카드사·펌뱅킹이 연계된 SAP 재무·관리회계 및 전자전표까지 — 1원의 오차도 허용되지 않는 정산·회계·세무 도메인을 정확하고 안전하게 처리하는 서버 개발에 깊이를 쌓아 왔습니다.</p>
+    <p>요구사항 구현에 그치지 않고 운영 현장의 구조적 병목과 장애 원인을 직접 규명해 수치로 검증되는 개선으로 연결해 왔습니다. WAS 계층 병렬 배치와 쿼리·캐시 최적화로 급여 계산을 2시간에서 10분으로 단축했고, 일근태 의존성 분리와 암묵지 규칙 정형화로 급·상여 마감을 1주에서 1일로 줄이며 결산·정산 오류 재발을 해소했습니다. SAP FI·CO·TR·MM 운영 총괄 과정에서는 회계관리 1급을 취득하고, DB·ABAP 구조 분석과 내·외부 연계 설계를 직접 주도해 재작업을 없애며 개발·운영 공수를 월평균 52.3% 절감(억 단위 비용 절감)했습니다.</p>
+    <p>입사 전 상용 재무·투자성과 분석 플랫폼(투자관제탑) 구축·고도화로 사용자와 비즈니스 관점의 개발을 익혔고, 입사 후에도 계열사 ERP 자체 구축과 경영지원 파트 총괄 운영을 비롯해 사내 통합 MCP·API 서버와 DevOps 환경 구축, 재무회계 AI 에이전트, AI 해커톤 수상작을 실서비스로 확장한 AX 인사이트 포털까지 신규 플랫폼의 초기 설계와 핵심 운영을 폭넓게 이끌었습니다. 새로운 기술과 도메인도 실무 문제 해결을 위해 빠르게 습득해 적용해 온 실행력을 바탕으로, 복잡한 비즈니스 문제를 안정적이고 확장 가능한 서버·플랫폼으로 풀어냅니다.</p>
+
+    <ul class="highlight-grid">
+      <li>
+        <strong>고부하 배치 처리 · 가용성 · 안정성</strong>
+        고복잡도 급여 배치 병렬화·쿼리 최적화(2h → 10m), 사번 분할 오류 격리·부분 재실행, MES 동시성 병목 해소 및 DevOps 배포 환경 고도화.
+      </li>
+      <li>
+        <strong>복잡한 정책 · 정산 · 회계·세무 도메인</strong>
+        3개사 합병 기준 병행·100+ 수당/공제·월중 발령 일할 소급 급여 엔진, 연구·MES·SAP ERP 통합 정산(3일 → 1일), 국세청·카드사·펌뱅킹·SAP 연계 및 회계관리 1급 취득.
+      </li>
+      <li>
+        <strong>문제 발견 · 장애 분석 · 수치 기반 개선</strong>
+        일근태 의존성 분리로 1시간 전체 재계산 사이클 제거, 급·상여 마감 1주 → 1일 및 결산 오류 해소, 현 시스템 구조 분석·외부 연계 협의로 개발·운영 공수 월평균 52.3%(억 단위) 절감.
+      </li>
+      <li>
+        <strong>Spring 기반 서버 개발 · 신규 서비스 구축</strong>
+        Java·Spring 기반 엔터프라이즈 핵심 서버 개발과 상용 재무 플랫폼·계열사 ERP·통합 MCP/API 서버·재무 AI 에이전트·AX 포털 신규 구축.
+      </li>
+    </ul>
+
+    <div class="intro-footer">
+      <span class="intro-updated">Updated 2026. 12</span>
+      <span class="intro-signature">Jaeuk Choi</span>
+    </div>
+  </section>
+
+  <!-- ── Experience / Core Projects ── -->
+  <section>
+    <h2 class="section-title">경력기술서 · 핵심 프로젝트</h2>
+    <div class="project-count">서버 · 플랫폼 핵심 프로젝트 7건 · 핵심 도메인 및 기여도 순</div>
+
+    <div class="timeline-item experience-item">
+      <div class="timeline-body">
+        <div class="project-entries">
+
+          <!-- 01 -->
+          <div class="project-entry">
+            <div class="pe-header">
+              <span class="pe-kicker">01 · HIGH-COMPLEXITY DOMAIN / BATCH PERFORMANCE &amp; RELIABILITY</span>
+              <span class="pe-name">통합 HR 급여·근태 엔진 안정화, 병렬 처리 최적화 및 ESOP 구축</span>
+              <span class="pe-meta">2019.12 – 2022.03 · 2023.04 – 2024.05 · 포스코퓨처엠</span>
+            </div>
+            <ul class="pe-list">
+              <li><strong>담당 범위:</strong> 인사·근태·인재육성·제급여·복리후생·ESOP·사회공헌·모바일 전 모듈 개발·운영 (단독 담당)</li>
+              <li><strong>문제와 규모:</strong> 담당자가 7차례 교체된 통합 HR 시스템을 인수. 3개사 합병 전후 보상체계 병행, 30여 종 근무패턴·120여 근태코드·100여 개 수당·공제, 월중 발령에 따른 통상시급 일자별 재산출, 수당·공제 수식 문자열의 동적 SQL 평가, 임단협 타결 시 과거 수개월치 엔진 일괄 재실행 소급이 얽힌 고부하 배치 환경. 급여 계산(약 2시간)과 부분 수정 불가한 일근태(약 1시간)의 시뮬레이션·오차 검증에 따른 잦은 반복 재실행으로 매 시즌 새벽 야근·이상 금액·엑셀 불일치가 지속됨.</li>
+              <li><strong>판단과 구현 (병렬화·쿼리 최적화):</strong> 가용 인프라와 운영 시간대 동시 사용 환경을 고려해 DB 내부 병렬 처리 대신 <strong>애플리케이션(WAS) 계층의 멀티스레드 병렬 배치 구조</strong>를 채택. 스레드 풀과 DB 커넥션 점유 상한을 직접 제어해 운영 트래픽과의 리소스 경합을 방지하고, SysMaster 기반 WAS↔DB 세션 추적 가시성을 확보. 병렬화와 더불어 View 기반 Full Table Scan을 집계 테이블로 전환하고, 공통 데이터 사전 로딩 및 반복 조회되는 기준 데이터에 캐싱을 적용.</li>
+              <li><strong>판단과 구현 (복잡 정책·Spring 서비스 확장):</strong> 현업도 파악하지 못해 소스코드에만 남아 있던 노조 합의·시간대별 암묵지 규칙을 역추적·근거 검증해 명세화. 급여·상여·소급 간 중복·8중 분기 수당 로직을 공통 흐름과 수당별 독립 단위로 리팩토링하고, 분리 가능한 레거시 PL/SQL 로직은 Java·Spring 서비스 계층으로 단계적 이관. 일근태 후속 계산 의존성을 해체해 영향 범위별 부분 재계산으로 개선하고, 우리사주(ESOP) 조합원·청약·배정·인출·세금 연계(외부 금융기관 연동) 전 구간을 Java·Spring으로 신규 구현.</li>
+              <li><strong>운영 결과 및 수치:</strong> 병렬 처리와 쿼리·캐시 구조 개선을 병행해 급여 계산 <strong>약 2시간 → 10분</strong> 단축, 일근태 1시간 전체 재실행 사이클 제거, 급·상여 마감 <strong>1주일 → 1일</strong> 단축. 매 급여 시즌 새벽 야근·이상 금액·시스템 에러·결산/내부회계 이슈 <strong>재발 0건</strong> 및 운영 시간대 안정적 병렬 처리 달성.</li>
+              <li><strong>재발 방지·안정화:</strong> 사번 그룹 단위 트랜잭션 분리·자동 롤백과 중복 지급을 방지하는 부분 재실행·에러코드 추적 로그 체계를 정착. 복잡한 급여 정책과 잦은 제도 변경 대응의 연속성을 위해 현업과 팀의 요청으로 시스템을 재인수·안정화.</li>
+            </ul>
+            <div class="tag-list"><span class="tag">Java</span><span class="tag">Spring</span><span class="tag">MyBatis</span><span class="tag">Oracle</span><span class="tag">PL/SQL</span><span class="tag">Multi-threading</span><span class="tag">SysMaster</span></div>
+          </div>
+
+          <!-- 02 -->
+          <div class="project-entry">
+            <div class="pe-header">
+              <span class="pe-kicker">02 · MULTI-SYSTEM SETTLEMENT / SPRING BACKEND</span>
+              <span class="pe-name">기술연구소 통합 포털 및 연구·MES·SAP ERP 통합 정산 시스템 구축</span>
+              <span class="pe-meta">2019.02 – 2022.03 · 포스코퓨처엠 기술연구소</span>
+            </div>
+            <ul class="pe-list">
+              <li><strong>담당 범위:</strong> 기술연구소 인력(M/M)·연구·시험·품질·원가관리 전 모듈 전담 개발·운영</li>
+              <li><strong>문제와 규모:</strong> 기술연구소의 자체 시험(연구시스템), 시험·품질 실적(MES), 예산·원부원료·원가(SAP ERP)가 분산 운영되어 정산 집계와 정합성 검증에 3일 이상 소요. 현장의 반복 수작업과 정산 비효율을 파악해 이기종 데이터를 단일 정산 체계로 통합하는 개선을 추진.</li>
+              <li><strong>판단과 구현:</strong> Java·Spring 기반으로 연구시스템(자체 시험)·MES·SAP ERP 3개 시스템의 데이터를 통합 연계하고, 시험실·시험 방법별로 상이하던 비용 기준을 서비스코드로 표준화해 단가 테이블과 매핑하는 공통 정산 엔진을 구축.</li>
+              <li><strong>운영 결과 및 수치:</strong> 자체 시험·MES·SAP ERP 간 통합 정산 처리 기간 <strong>3일 → 1일</strong> 단축, 수작업 대사 과정 제거 및 예산·원가 데이터 정합성 확보.</li>
+              <li><strong>확장성·후속 개선:</strong> 이차전지 소재사 합병 이후 기초소재·이차전지소재 두 사업 영역을 포털에서 함께 활용할 수 있도록 구조를 확장·재설계하고, 통합 HR과 2년 이상 안정적으로 병행 운영.</li>
+            </ul>
+            <div class="tag-list"><span class="tag">Java</span><span class="tag">Spring</span><span class="tag">MyBatis</span><span class="tag">Oracle</span><span class="tag">ECM</span><span class="tag">MES</span><span class="tag">SAP ERP</span></div>
+          </div>
+
+          <!-- 03 -->
+          <div class="project-entry">
+            <div class="pe-header">
+              <span class="pe-kicker">03 · TAX &amp; FINANCE DOMAIN / EXTERNAL INTEGRATION &amp; OPS</span>
+              <span class="pe-name">SAP FI·CO·TR(재무·관리회계·자금)·MM(자재)·전자전표·펌뱅킹 운영 / 경영지원 파트 총괄</span>
+              <span class="pe-meta">2025.07 – 2026.07 · 포스코퓨처엠</span>
+            </div>
+            <ul class="pe-list">
+              <li><strong>문제와 규모:</strong> 경영지원 파트 총괄(재무·자금·구매·지원 등 경영지원 전반의 다수 사내 업무시스템 총괄)과 SAP 재무·관리회계·자금·자재(FI·CO·TR·MM) 및 전자전표 운영을 인수. SAP에 연계된 국세청·카드사(WIN-CMS)·은행(펌뱅킹)·구매·수출입·FTA·eNtoB·그룹통합자재 등 내·외부 연계와 경영지원 업무시스템 전반의 복합 이슈에 대해 현업 협의·프로세스 설계·원인 분석·해결 방향 설계를 직접 주도하고 구현 파트너와 협업하는 구조로 운영.</li>
+              <li><strong>판단과 구현:</strong> 현업 및 내·외부 유관 시스템 담당자와 업무 프로세스·연계 인터페이스를 직접 협의하고, SAP·전자전표·펌뱅킹·구매 등의 데이터 흐름과 DB 구조·<strong>ABAP·RFC</strong>를 직접 분석해 복합 장애 원인을 규명. 현 구조를 고려한 개발 방향과 수정 범위·DB 설계를 명확히 정리해 전달함으로써 재작업 없이 구현에 집중할 수 있도록 리딩. 재무·세무 업무 이해도를 높여 현업과 정확히 소통하고자 <strong>회계관리 1급(재무·세무회계)</strong>을 취득(2025.08).</li>
+              <li><strong>운영 결과 및 수치:</strong> 인수 직후부터 불필요한 원인 탐색과 재작업을 대폭 줄여 연간 운영 계약 공수 대비 2026년(1~7월) 월평균 <strong>52.3%의 개발·운영 공수 절감(억 단위 비용 절감)</strong>.</li>
+              <li><strong>재발 방지·후속 개선:</strong> 구현 착수 전 업무 프로세스와 데이터 영향도·설계 방향을 선제 정리하는 방식을 정착시켜 결산 연계 장애와 재작업을 최소화.</li>
+            </ul>
+            <div class="tag-list"><span class="tag">SAP FI·CO·TR·MM</span><span class="tag">ABAP 분석</span><span class="tag">RFC</span><span class="tag">전자전표</span><span class="tag">WIN-CMS</span><span class="tag">외부 시스템 연계</span></div>
+          </div>
+
+          <!-- 04 -->
+          <div class="project-entry">
+            <div class="pe-header">
+              <span class="pe-kicker">04 · REAL-TIME CONCURRENCY / STATE MANAGEMENT</span>
+              <span class="pe-name">내화물 MES 개발·운영 및 자동화 창고 동시성·병목 해소</span>
+              <span class="pe-meta">2024.06 – 2025.07 · 포스코퓨처엠</span>
+            </div>
+            <ul class="pe-list">
+              <li><strong>담당 범위:</strong> 내화물 MES 판매계획·생산계획·공정·조업·원재료·재고·출하 전 모듈 전담 개발·운영</li>
+              <li><strong>문제와 규모:</strong> 자동화 창고에서 다중 현장 작업자가 동시 입고하는 과정에서 임시저장 이탈과 EAI 설비 처리 대기 누적으로 병목·동시성 충돌 발생. 혼합 팔레트(Mixed Pallet) 내 자재별 식별 불가 및 장기 재고 관리 부재로 현장 오출고·적체 위험 상존.</li>
+              <li><strong>판단과 구현:</strong> EAI 자동화 창고 장비 및 L2/PLC 인터페이스와 MES 간 작업 상태 전이·순서 검증 로직을 정비해 다중 작업자 동시 입고 시 발생하는 충돌(레이스 컨디션)을 제어. 혼합 팔레트 식별 플래그를 도입해 자재별·팔레트 단위 이중 조회 정합성을 확보하고, 출고 시 저장 Bin의 혼합 여부를 자동 판별해 팔레트 단위 출고·자동 입고 흐름을 구현. 장기 재고 기준과 Bin별 잔여일수 시각화 로직 추가.</li>
+              <li><strong>운영 결과 및 재발 방지:</strong> 처리 대기 작업 현황 모니터링 화면과 대기 상태 자동 감지 로직을 구축해 방치 작업과 대기 병목을 현장 검증 기반으로 해소하고, 다중 작업자 동시 운영 안정성을 확보.</li>
+            </ul>
+            <div class="tag-list"><span class="tag">Java</span><span class="tag">Spring</span><span class="tag">MyBatis</span><span class="tag">Oracle</span><span class="tag">EAI</span><span class="tag">L2/PLC</span><span class="tag">MES</span></div>
+          </div>
+
+          <!-- 05 -->
+          <div class="project-entry">
+            <div class="pe-header">
+              <span class="pe-kicker">05 · PLATFORM &amp; DEVOPS / INTEGRATED API &amp; AI DEVOPS</span>
+              <span class="pe-name">사내 통합 MCP·API 서버 및 현업 AI 앱 개발 지원·DevOps 환경 구축·운영</span>
+              <span class="pe-meta">2026.08 – 현재 · 포스코DX / 포스코퓨처엠</span>
+            </div>
+            <ul class="pe-list">
+              <li><strong>문제와 규모:</strong> 포스코퓨처엠 AX 챌린지 추진으로 비개발 현업의 업무 앱 개발 수요가 급증했으나, ERP·SCM·BI·MES·품질·설비 등 사내 데이터에 안전하게 접근할 통합 API·권한 통제와 앱을 실제 배포·운영할 인프라가 부재. 사내 데이터를 안전하게 활용하고 앱을 배포할 수 있는 기반을 선제적으로 마련.</li>
+              <li><strong>판단과 구현 (통합 API·권한 거버넌스):</strong> 각 시스템 담당자와 연계 요건을 협의해 분산된 사내 업무 시스템을 공통 인터페이스로 제공하는 <strong>Python·FastAPI 기반 통합 MCP·API 서버</strong>와 <strong>React 기반 키·권한 관리 화면</strong>을 단독 설계·구축. 목적·대상·권한 범위를 지정한 API 키 수명주기(신청→승인→발급→호출 감사→만료·회수) 체계를 마련해 최소 권한 원칙의 접근 통제 적용.</li>
+              <li><strong>판단과 구현 (CI/CD·AI 개발 환경):</strong> 빠른 배포 사이클 검증을 위해 GitLab·Docker·K3s(경량 Kubernetes) 기반 CI/CD 파이프라인을 1일 만에 구축. Codex CLI·Claude CLI의 사내 LLM 연동·간편 설치를 제공하고, 비개발자도 프롬프트만으로 개발·배포할 수 있도록 개발 규칙·SSO 인증·UI/UX·MCP/API·자동 배포 절차를 전역 스킬·가이드로 표준화.</li>
+              <li><strong>운영 결과 및 고도화:</strong> 비개발 현업의 업무 앱 <strong>150여 개</strong> 개발을 지원하고 검토 통과 <strong>20여 개</strong> 앱을 실무 서버에 배포. 이후 정식 DevOps 프로젝트로 확장해 운영 안정성과 고가용성(HA)을 고려한 <strong>다중 노드 기반의 사내 클라우드 환경</strong>으로 고도화.</li>
+            </ul>
+            <div class="tag-list"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">MCP</span><span class="tag">REST API</span><span class="tag">Docker</span><span class="tag">Kubernetes (K3s)</span><span class="tag">GitLab CI/CD</span><span class="tag">SSO</span><span class="tag">Claude/Codex CLI</span></div>
+          </div>
+
+          <!-- 06 -->
+          <div class="project-entry">
+            <div class="pe-header">
+              <span class="pe-kicker">06 · FINANCIAL AUTOMATION / SAFETY-FIRST VALIDATION</span>
+              <span class="pe-name">재무회계 AI 에이전트 구축</span>
+              <span class="pe-meta">2026.01 – 2026.04 · 포스코DX</span>
+            </div>
+            <ul class="pe-list">
+              <li><strong>문제와 규모:</strong> 재무 조직에서 매 결산마다 SAP와 사내 문서(ECM)를 수작업으로 대사하고 이상 징후를 분석·통보하며 결산 전표를 작성하는 반복 업무 발생. 재무 전표 특성상 단 1건의 오기입도 결산 데이터에 직접 영향을 미치므로 엄격한 사전 검증과 최종 승인 안전장치가 필수.</li>
+              <li><strong>판단과 구현:</strong> Python·<strong>LangGraph</strong> 기반 에이전트와 MCP 연동 서버·공통 툴 구조를 직접 구현해 채권 결산 점검과 대체 전표 등 핵심 결산 업무를 자동화. 불일치 시 즉시 중단 후 담당자에게 자동 통보하고, 총액 일치 건에 한해 SAP 임시 전표 생성→담당자 확인·승인→결재 상신으로 이어지는 <strong>Human-in-the-loop</strong> 안전 구조를 적용.</li>
+              <li><strong>운영 결과 및 재사용 구조:</strong> 실제 결산 병행 테스트로 데이터 정합성과 안전성을 검증하고, 반복 대사·이상 분석부터 임시 전표 생성·결재 상신까지의 결산 업무를 안정적으로 자동화. SAP·ECM 툴 호출과 검증·승인 흐름을 공통 모듈로 분리해, 신규 툴 추가만으로 재무 업무 범위를 유연하게 확장할 수 있는 구조로 설계.</li>
+            </ul>
+            <div class="tag-list"><span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">Streamlit</span><span class="tag">SAP FI</span><span class="tag">ECM</span><span class="tag">Human-in-the-loop</span></div>
+          </div>
+
+          <!-- 07 -->
+          <div class="project-entry">
+            <div class="pe-header">
+              <span class="pe-kicker">07 · NEW PRODUCT / DATA PIPELINE &amp; QUALITY MEASUREMENT</span>
+              <span class="pe-name">이차전지 AX 인사이트 포털(BAXI) 신규 구축 및 고도화</span>
+              <span class="pe-meta">2026.03 – 현재 · 포스코DX / 포스코퓨처엠</span>
+            </div>
+            <ul class="pe-list">
+              <li><strong>문제와 규모:</strong> 연구기획·구매·전략·홍보 조직이 외부 데이터(원자재 시황·공시·뉴스·정책·특허·논문)를 수작업 조사·분석하는 데 월 70시간 이상 투입. 현업의 비효율을 직접 발굴해 AI 해커톤(2026.03)에서 프로토타입으로 수상한 뒤 정식 서비스 구축으로 확장.</li>
+              <li><strong>판단과 구현 (제품 설계·파이프라인):</strong> 부서별 업무를 분석해 맞춤형 페르소나 에이전트·정기 리포트·통합 챗봇·이슈 랭킹 등 인사이트 포털의 아키텍처·백엔드·RAG 파이프라인을 직접 설계·구현. 외부 데이터 수집·정규화 파이프라인과 FastAPI 백엔드(RDB·Qdrant·Neo4j)를 구축하고, 고도화 과정에서 사내 통합 MCP·API 서버와 연계.</li>
+              <li><strong>판단과 구현 (RAG 품질·지식 확장):</strong> Hybrid RAG(유사도·키워드·RRF)·GraphRAG로 출처·원문 기반 응답을 제공하고, RAGAS(품질 평가)·Arize Phoenix(트레이싱) 검증 체계를 도입. 경영층용 의사결정 자료를 신규 자료와 지속 연결·갱신하는 LLM Wiki 및 딥 리서치로 고도화.</li>
+              <li><strong>운영 결과 및 수치:</strong> 정보 조사·요약 업무를 <strong>월 70시간 → 5시간</strong> 수준으로 단축하고 정기 보고서 작성 소요를 약 <strong>70% 절감</strong>하는 자동화 흐름을 구축.</li>
+            </ul>
+            <div class="tag-list"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Hybrid RAG</span><span class="tag">GraphRAG</span><span class="tag">PostgreSQL</span><span class="tag">Qdrant</span><span class="tag">Neo4j</span><span class="tag">RAGAS</span><span class="tag">Phoenix</span></div>
+          </div>
+
+        </div><!-- /project-entries -->
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── Complete career timeline ── -->
+  <section class="career-history">
+    <div class="career-heading">
+      <h2 class="section-title">이력서 · 경력 요약</h2>
+      <span class="career-company">포스코DX · 2018.01–현재</span>
+    </div>
+
+    <div class="career-group">
+      <h3 class="career-group-title">포스코DX <span>2018.01–현재 · 소프트웨어 엔지니어</span></h3>
+      <div class="career-list">
+        <div class="career-row"><div class="career-date">2026.10–현재</div><div><div class="career-project">양극재 AI 가이던스 시스템 구축·고도화</div><div class="career-impact">양극재 MES 생산·품질 데이터와 AI 모듈을 연계한 작업지시·품질예측·소성로 최적화 구축·고도화</div></div></div>
+        <div class="career-row"><div class="career-date">2026.08–현재</div><div><div class="career-project">사내 통합 MCP·API 서버 및 현업 AI 앱 개발 지원·DevOps 환경 구축·운영</div><div class="career-impact">ERP·SCM·BI·MES 등 사내 시스템 통합 MCP·API 서버 구축, 현업 AI 앱 개발 표준·지원 및 DevOps 배포 환경 구축·고도화</div></div></div>
+        <div class="career-row"><div class="career-date">2026.03–현재</div><div><div class="career-project">이차전지 AX 인사이트 포털(BAXI) 구축·고도화</div><div class="career-impact">외부 시황·공시·뉴스·정책·특허와 사내 문서·업무시스템을 연계한 AX 인사이트 포털 구축·고도화</div></div></div>
+        <div class="career-row"><div class="career-date">2026.01–2026.04</div><div><div class="career-project">재무회계 AI 에이전트 구축</div><div class="career-impact">MCP 기반 SAP·ECM 결산 대사·이상 분석부터 임시 전표 생성·결재 상신까지 자동화하는 재무회계 AI 에이전트 구축</div></div></div>
+        <div class="career-row"><div class="career-date">2025.07–2026.07</div><div><div class="career-project">포스코퓨처엠 경영지원 파트 총괄 · SAP FI·CO·TR·MM 및 전자전표 운영</div><div class="career-impact">재무·자금·구매·지원 등 경영지원 업무시스템 총괄 및 SAP·전자전표·국세청·카드사(WIN-CMS)·은행(펌뱅킹)·수출입·FTA 내·외부 연계 운영</div></div></div>
+        <div class="career-row"><div class="career-date">2024.06–2025.07</div><div><div class="career-project">포스코퓨처엠 내화물 MES 개발·운영</div><div class="career-impact">판매·생산·공정·조업·원재료·재고·출하 전 범위 내화물 MES 및 자동화 창고 연계 개발·운영</div></div></div>
+        <div class="career-row"><div class="career-date">2023.04–2024.05</div><div><div class="career-project">포스코퓨처엠 통합 HR 개발·운영 안정화</div><div class="career-impact">통합 HR 전 모듈 재인수·안정화 및 급·상여·근태 엔진 고도화</div></div></div>
+        <div class="career-row"><div class="career-date">2022.03–2022.09</div><div><div class="career-project">포스코퓨처엠 양극재 MES 구축</div><div class="career-impact">양극재 사업 급확장에 따라 핵심 개발 인력으로 긴급 투입, 판매~출하 전 공급망 MES 모듈 구축</div></div></div>
+        <div class="career-row"><div class="career-date">2019.12–2022.03</div><div><div class="career-project">포스코퓨처엠 통합 HR 개발·운영</div><div class="career-impact">인사·근태·인재육성·제급여·복리후생·ESOP·사회공헌·모바일 전 모듈 개발·운영</div></div></div>
+        <div class="career-row"><div class="career-date">2019.02–2022.03</div><div><div class="career-project">포스코퓨처엠 기술연구소 포털 개발·운영</div><div class="career-impact">Java·Spring·AngularJS 기반 인력(M/M)·연구·시험·품질·원가 전 모듈 및 MES·SAP ERP 연계 개발·운영</div></div></div>
+        <div class="career-row"><div class="career-date">2019.02–2022.03</div><div><div class="career-project">포스코퓨처엠 포스프레임(PosFrame) 운영</div><div class="career-impact">생산 현장의 정형·비정형 데이터를 실시간 수집해 데이터 기반 분석과 AI 활용을 지원하는 스마트팩토리 플랫폼 운영</div></div></div>
+        <div class="career-row"><div class="career-date">2018.03–2019.03</div><div><div class="career-project">포스웰 전사 ERP 자체 구축</div><div class="career-impact">지연 프로젝트 정상화 투입·유일한 사내 개발자로 완수 — Visual Basic을 Java·Spring 자체 ERP(재무·세무·자산·자금·정산·인사·재고·위탁)로 전환</div></div></div>
+        <div class="career-row"><div class="career-date">2018.01–2018.03</div><div><div class="career-project">포항산업과학연구원(RIST) 물품반출입 시스템 구축</div><div class="career-impact">입사 초기 개발 참여, 물품 보안 강화 및 무인 반출입·기간출입 관리 시스템 신규 구축</div></div></div>
+      </div>
+    </div>
+
+    <div class="career-group">
+      <h3 class="career-group-title">입사 전 주요 프로젝트 <span>2015–2017 · 입사 전</span></h3>
+      <div class="career-list">
+        <div class="career-row"><div class="career-date">2015–2017</div><div><div class="career-project"><span class="preview-trigger"><a href="https://github.com/jaeuk2274/Investment-Control-Tower" target="_blank">투자관제탑 (Investment Control Tower)<span style="font-size:0.78em;color:var(--accent);font-weight:500;"> ↗</span></a><span class="preview-card" aria-hidden="true"><img src="https://raw.githubusercontent.com/jaeuk2274/Investment-Control-Tower/master/%EB%82%98%EB%A7%8C%EC%9D%98%20%EC%B9%98%EC%97%B4%ED%95%9C%20%EB%8F%84%EC%A0%84%20%EA%B2%BD%ED%97%98_%EC%B5%9C%EC%9E%AC%EC%9A%B1.png" alt="투자관제탑(INCOTO) 설계 및 산출물 아카이브" loading="lazy" /><span class="preview-card-caption">투자관제탑(INCOTO) 설계·산출물 아카이브 · 클릭 시 GitHub 이동</span></span></span></div><div class="career-impact">CFP 재무전문가와 협업해 자산·투자성과·현금흐름 통합 분석 상용 서비스 구축·운영 및 지속 고도화 (창업·사업비 수주 연계)</div></div></div>
+        <div class="career-row"><div class="career-date">2017</div><div><div class="career-project"><a href="https://github.com/jaeuk2274/OnStyle" target="_blank">온스타일 (OnStyle) · 맞춤형 코디 지원 플랫폼<span style="font-size:0.78em;color:var(--accent);font-weight:500;"> ↗</span></a></div><div class="career-impact">과기정통부·IITP 정부지원 ICT 과제 2년 연속 최종 선정(사업비 지원) · 여성 패션 쇼핑몰(미스봄) 연계 가상코디·나의 옷장·코디요청 기능 주도 개발</div></div></div>
+        <div class="career-row"><div class="career-date">2017</div><div><div class="career-project"><span class="preview-trigger"><a href="https://github.com/jaeuk2274/Smart-Gallery-Cafe" target="_blank">스마트 갤러리 카페 (Smart Gallery Cafe) · O2O 통합 플랫폼<span style="font-size:0.78em;color:var(--accent);font-weight:500;"> ↗</span></a><span class="preview-card" aria-hidden="true"><img src="https://raw.githubusercontent.com/jaeuk2274/Smart-Gallery-Cafe/main/docs/overview.jpg" alt="스마트 갤러리 카페 O2O 통합 플랫폼 개요 및 화면" loading="lazy" /><span class="preview-card-caption">스마트 갤러리 카페 개요·주요 개발 화면 · 클릭 시 GitHub 이동</span></span></span></div><div class="career-impact">QR코드 기반 YouTube 스마트 큐레이션, WebSocket 실시간 미술품 경매·PG 결제, 스마트 오더·좌석 대관 웹·앱 서버 구축</div></div></div>
+        <div class="career-row"><div class="career-date">2016</div><div><div class="career-project"><a href="https://github.com/jaeuk2274/DJN" target="_blank">대신 장봐주는 남자 (DJN) · 맞춤형 주문·배달 통합관리시스템<span style="font-size:0.78em;color:var(--accent);font-weight:500;"> ↗</span></a></div><div class="career-impact">과기정통부(구 미래부)·IITP 정부지원 ICT 과제 최종 선정(사업비 전액 지원) · PG 결제 연동 주문·배달 웹·앱 구축 및 실서비스 운영</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Technical Skills ── -->
+  <section>
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="skill-group">
+      <span class="skill-category">Language</span>
+      <div class="skill-items">
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL / PL/SQL</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">ABAP (분석)</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <span class="skill-category">Backend</span>
+      <div class="skill-items">
+        <span class="skill-tag">Spring Framework</span>
+        <span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">MyBatis</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <span class="skill-category">Database</span>
+      <div class="skill-items">
+        <span class="skill-tag">Oracle</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Neo4j</span>
+        <span class="skill-tag">Qdrant</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <span class="skill-category">Infra &amp; DevOps</span>
+      <div class="skill-items">
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Kubernetes</span>
+        <span class="skill-tag">GitLab CI/CD</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">SysMaster (APM)</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <span class="skill-category">Integration &amp; AI</span>
+      <div class="skill-items">
+        <span class="skill-tag">SAP RFC</span>
+        <span class="skill-tag">EAI</span>
+        <span class="skill-tag">MCP</span>
+        <span class="skill-tag">LangGraph</span>
+        <span class="skill-tag">RAG</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Certifications + ETC ── -->
+  <div class="two-col-sections">
+
+    <section>
+      <h2 class="section-title">Certifications</h2>
+
+      <ul class="simple-list">
+        <li>
+          <span class="sl-label">회계관리 1급 <span class="sl-sub">재무·세무회계 · 삼일회계법인</span></span>
+          <span class="sl-date">2025.08.01</span>
+        </li>
+        <li>
+          <span class="sl-label">ADsP <span class="sl-sub">데이터 분석 준전문가</span></span>
+          <span class="sl-date">2020.07.07</span>
+        </li>
+        <li>
+          <span class="sl-label">AI/Big Data 인증시험 <span class="sl-sub">포스코DX</span></span>
+          <span class="sl-date">2018.07.03</span>
+        </li>
+        <li>
+          <span class="sl-label">OCJP <span class="sl-sub">Oracle Certified Java Programmer</span></span>
+          <span class="sl-date">2018.02.03</span>
+        </li>
+        <li>
+          <span class="sl-label">정보처리기사</span>
+          <span class="sl-date">2017.05.26</span>
+        </li>
+        <li>
+          <span class="sl-label">SQLD <span class="sl-sub">SQL 개발자</span></span>
+          <span class="sl-date">2016.07.05</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="etc-section">
+      <h2 class="section-title">ETC</h2>
+
+      <ul class="simple-list">
+        <li>
+          <span class="sl-label">AI 해커톤 &amp; 데모데이 수상 <span class="sl-sub">포스코DX</span></span>
+          <span class="sl-date">2026.03</span>
+        </li>
+        <li>
+          <span class="sl-label">정부지원 ICT·SW 과제 2년 연속 선정 <span class="sl-sub">과기정통부·IITP · 사업비 지원</span></span>
+          <span class="sl-date">2016–2017</span>
+        </li>
+        <li>
+          <span class="sl-label">SW융합 설계 프로젝트 우수상 <span class="sl-sub">경북대학교·대구/경북 지역 선도대학 연합</span></span>
+          <span class="sl-date">2017</span>
+        </li>
+        <li>
+          <span class="sl-label">국제학술대회 ICSSC · 춘계학술대회 논문 발표 <span class="sl-sub">KISM · 한국정보처리학회</span></span>
+          <span class="sl-date">2017</span>
+        </li>
+        <li>
+          <span class="sl-label">상용 재무 플랫폼 개발·사업화 참여 <span class="sl-sub">투자관제탑 · CFP 협업 · 사업비 수주 연계</span></span>
+          <span class="sl-date">2015–2017</span>
+        </li>
+        <li>
+          <span class="sl-label">컴퓨터공학 · 경영정보학 복수전공 <span class="sl-sub">전공학점 3.82 / 3.96</span></span>
+          <span class="sl-date">2012–2018</span>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+
+</div>
+</body>
+</html>
