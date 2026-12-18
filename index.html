@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Protected Document</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-body: #334155;
+      --ink-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --line: #e2e8f0;
+    }
+    html, body {
+      height: 100%;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hidden { display: none !important; }
+
+    /* ── Lock Screen ── */
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    .lock-badge {
+      display: inline-flex;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .lock-card h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 8px; }
+    .lock-card p.desc { font-size: 13.5px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 20px; }
+    .field { display: flex; gap: 8px; }
+    .field input {
+      flex: 1;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .field button {
+      height: 42px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .field button:hover { background: #1d4ed8; }
+    .field button:disabled { background: #94a3b8; cursor: wait; }
+    .msg { margin-top: 12px; font-size: 13px; min-height: 18px; color: #dc2626; }
+    .loading { font-size: 14px; color: var(--ink-muted); text-align: center; }
+
+    /* ── Unlocked Hub App ── */
+    .hub-app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 0 20px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      border: none;
+      background: none;
+    }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .brand-sub { color: var(--ink-muted); font-weight: 500; }
+    .nav-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font: 500 0.82rem 'Noto Sans KR', sans-serif;
+      padding: 7px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s;
+    }
+    .tab-btn:hover { background: #f1f5f9; color: var(--ink); }
+    .tab-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .action-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-body);
+      font: 600 0.78rem 'Noto Sans KR', sans-serif;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .action-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .action-btn.primary:hover { background: #1d4ed8; }
+
+    .hub-home { flex: 1; overflow-y: auto; padding: 44px 20px 80px; }
+    .hub-container { max-width: 880px; margin: 0 auto; }
+    .hero { margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1.5px solid var(--ink); }
+    .hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 8px; }
+    .hero h1 { font-size: 1.95rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .hero-sub { font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 14px; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+    .hero-links a { color: var(--ink-body); text-decoration: none; }
+    .hero-links a:hover { color: var(--accent); }
+
+    .group-title { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 14px; }
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .card-grid.two-col { grid-template-columns: repeat(2, 1fr); margin-bottom: 0; }
+    .annex-section {
+      background: #f1f5f9;
+      border-left: 3px solid #0f766e;
+      border-radius: 0 12px 12px 0;
+      padding: 16px 18px 18px;
+      margin-top: 6px;
+    }
+    .annex-header {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f766e;
+      margin-bottom: 12px;
+      letter-spacing: -0.1px;
+    }
+    .doc-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .doc-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.08); }
+    .card-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 5px; margin-bottom: 10px; }
+    .card-badge.sub { color: #0f766e; background: #f0fdfa; }
+    .doc-card h2 { font-size: 1.03rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; line-height: 1.4; }
+    .doc-card p { font-size: 0.83rem; color: var(--ink-muted); line-height: 1.58; }
+    .card-cta { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+
+    .doc-viewer { flex: 1; display: none; position: relative; width: 100%; background: #f3f4f6; }
+    .doc-viewer.active { display: flex; }
+    .doc-frame { width: 100%; height: 100%; border: none; background: #fff; }
+    .doc-loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(248, 250, 252, 0.94);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      z-index: 10;
+    }
+    @media (max-width: 760px) {
+      .card-grid, .card-grid.two-col { grid-template-columns: 1fr; }
+      .topbar { padding: 0 12px; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen">
+    <div id="loading" class="loading">문서를 여는 중입니다...</div>
+    <main id="lockCard" class="lock-card hidden" aria-label="비밀번호 입력">
+      <div class="lock-badge">Private Link</div>
+      <h1>비공개 문서입니다</h1>
+      <p class="desc">전달받으신 전용 링크로 접속하시거나, 안내받은 비밀번호를 입력해 주세요.</p>
+      <form id="unlockForm" class="field">
+        <input id="pwdInput" type="password" placeholder="비밀번호 입력" autocomplete="off" required />
+        <button id="submitBtn" type="submit">열기</button>
+      </form>
+      <div id="errMsg" class="msg" role="alert"></div>
+    </main>
+  </div>
+
+  <div id="hubApp" class="hub-app hidden"></div>
+
+  <script id="enc-manifest" type="application/json">{"v":3,"iter":250000,"salt":"EEmkrrZWQnm7JqeEKWhGfg==","hub":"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"}</script>
+  <script>
+    (function () {
+      const manifest = JSON.parse(document.getElementById('enc-manifest').textContent);
+      const lockScreen = document.getElementById('lockScreen');
+      const loadingEl = document.getElementById('loading');
+      const cardEl = document.getElementById('lockCard');
+      const formEl = document.getElementById('unlockForm');
+      const inputEl = document.getElementById('pwdInput');
+      const btnEl = document.getElementById('submitBtn');
+      const errEl = document.getElementById('errMsg');
+      const hubApp = document.getElementById('hubApp');
+      const SESSION_KEY = 'doc_k_' + manifest.salt.slice(0, 8);
+
+      let activeAesKey = null;
+      let chunkUrls = null;
+      const docCache = {};
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      function showLock(message) {
+        loadingEl.classList.add('hidden');
+        cardEl.classList.remove('hidden');
+        if (message) errEl.textContent = message;
+        inputEl.focus();
+      }
+
+      function parseHash() {
+        const raw = window.location.hash ? window.location.hash.slice(1) : '';
+        if (!raw) return { key: '', view: 'home' };
+        if (!raw.includes('=')) {
+          let decoded = raw;
+          try { decoded = decodeURIComponent(raw); } catch (_) {}
+          return { key: decoded, view: 'home' };
+        }
+        const params = new URLSearchParams(raw);
+        return {
+          key: params.get('k') || params.get('key') || '',
+          view: params.get('p') || params.get('page') || 'home',
+        };
+      }
+
+      async function deriveAesKey(passphrase) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error('HTTPS_REQUIRED');
+        }
+        const km = await crypto.subtle.importKey(
+          'raw',
+          new TextEncoder().encode(passphrase),
+          'PBKDF2',
+          false,
+          ['deriveKey']
+        );
+        return crypto.subtle.deriveKey(
+          {
+            name: 'PBKDF2',
+            salt: b64ToBytes(manifest.salt),
+            iterations: manifest.iter,
+            hash: 'SHA-256'
+          },
+          km,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+      }
+
+      async function decryptBinaryChunk(aesKey, combinedBytes) {
+        const iv = combinedBytes.slice(0, 12);
+        const body = combinedBytes.slice(12);
+        const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, body);
+        return new TextDecoder('utf-8').decode(plainBuf);
+      }
+
+      function mountHub(hubData, initialView) {
+        document.title = hubData.title;
+        chunkUrls = hubData.chunks;
+        hubApp.innerHTML = hubData.hubHtml;
+        lockScreen.classList.add('hidden');
+        hubApp.classList.remove('hidden');
+
+        const hubHome = document.getElementById('hubHome');
+        const docViewer = document.getElementById('docViewer');
+        const docLoader = document.getElementById('docLoader');
+        const docFrame = document.getElementById('docFrame');
+        const printDocBtn = document.getElementById('printDocBtn');
+        const tabBtns = Array.from(hubApp.querySelectorAll('.tab-btn'));
+
+        async function openView(view) {
+          const target = chunkUrls[view] ? view : 'home';
+          tabBtns.forEach((btn) => btn.classList.toggle('active', btn.dataset.view === target));
+
+          if (target === 'home') {
+            docViewer.classList.remove('active');
+            hubHome.classList.remove('hidden');
+            printDocBtn.classList.add('hidden');
+            return;
+          }
+
+          hubHome.classList.add('hidden');
+          docViewer.classList.add('active');
+          printDocBtn.classList.remove('hidden');
+
+          if (docCache[target]) {
+            docLoader.classList.add('hidden');
+            docFrame.srcdoc = docCache[target];
+            return;
+          }
+
+          docLoader.textContent = '문서를 불러와 복호화하는 중입니다...';
+          docLoader.classList.remove('hidden');
+          docFrame.removeAttribute('srcdoc');
+
+          try {
+            let html = '';
+            try {
+              const res = await fetch(chunkUrls[target], { cache: 'no-cache' });
+              if (!res.ok) throw new Error('FETCH_FAILED');
+              const buf = new Uint8Array(await res.arrayBuffer());
+              html = await decryptBinaryChunk(activeAesKey, buf);
+            } catch (_) {
+              const retryUrl = chunkUrls[target] + (chunkUrls[target].includes('?') ? '&' : '?') + '_r=' + Date.now();
+              const res2 = await fetch(retryUrl, { cache: 'reload' });
+              if (!res2.ok) throw new Error('FETCH_FAILED');
+              const buf2 = new Uint8Array(await res2.arrayBuffer());
+              html = await decryptBinaryChunk(activeAesKey, buf2);
+            }
+            docCache[target] = html;
+            docFrame.srcdoc = html;
+            docLoader.classList.add('hidden');
+          } catch (e) {
+            docLoader.textContent = '문서를 불러오지 못했습니다. 새로고침(Ctrl+Shift+R) 후 다시 시도해 주세요.';
+          }
+        }
+
+        hubApp.querySelectorAll('[data-open]').forEach((el) => {
+          el.addEventListener('click', () => openView(el.dataset.open));
+        });
+
+        printDocBtn.addEventListener('click', () => {
+          if (docFrame.contentWindow) {
+            docFrame.contentWindow.focus();
+            docFrame.contentWindow.print();
+          }
+        });
+
+        window.addEventListener('message', (ev) => {
+          if (ev.data && ev.data.type === 'hub-open' && ev.data.view) {
+            openView(ev.data.view);
+          }
+        });
+
+        openView(initialView || 'home');
+      }
+
+      async function unlock(passphrase, initialView) {
+        const aesKey = await deriveAesKey(passphrase);
+        const hubJson = await decryptBinaryChunk(aesKey, b64ToBytes(manifest.hub));
+        const hubData = JSON.parse(hubJson);
+        activeAesKey = aesKey;
+        try {
+          sessionStorage.setItem(SESSION_KEY, passphrase);
+          if (window.location.hash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        } catch (_) {}
+        mountHub(hubData, initialView);
+      }
+
+      async function tryAutoUnlock() {
+        const parsed = parseHash();
+        let candidate = parsed.key;
+        if (!candidate) {
+          try { candidate = sessionStorage.getItem(SESSION_KEY) || ''; } catch (_) {}
+        }
+        if (!candidate) {
+          showLock('');
+          return;
+        }
+        try {
+          await unlock(candidate, parsed.view);
+        } catch (err) {
+          try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+          if (err && err.message === 'HTTPS_REQUIRED') {
+            showLock('보안 연결(HTTPS) 환경에서만 복호화할 수 있습니다.');
+          } else {
+            showLock('유효하지 않거나 만료된 링크입니다. 비밀번호를 다시 확인해 주세요.');
+          }
+        }
+      }
+
+      formEl.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const passphrase = inputEl.value.trim();
+        if (!passphrase) return;
+        errEl.textContent = '';
+        btnEl.disabled = true;
+        btnEl.textContent = '확인 중...';
+        const parsed = parseHash();
+        try {
+          await unlock(passphrase, parsed.view);
+        } catch (err) {
+          if (err && err.message === 'HTTPS_REQUIRED') {
+            errEl.textContent = '보안 연결(HTTPS) 환경에서만 복호화할 수 있습니다.';
+          } else {
+            errEl.textContent = '비밀번호가 올바르지 않습니다.';
+          }
+          btnEl.disabled = false;
+          btnEl.textContent = '열기';
+          inputEl.select();
+        }
+      });
+
+      window.addEventListener('hashchange', tryAutoUnlock);
+      tryAutoUnlock();
+    })();
+  </script>
+</body>
+</html>
