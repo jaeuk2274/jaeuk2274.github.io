@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Protected Document</title>
+<style>*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}
+.lock{min-height:100vh;display:grid;place-items:center;padding:24px;background:#f2f4f6;color:#191f28;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;letter-spacing:-.02em}
+.lock form{width:min(420px,100%);padding:40px 32px 28px;background:#fff;border-radius:28px}
+.lock h1{margin:0;font-size:26px;line-height:1.35;font-weight:800}.lock p{margin:8px 0 28px;font-size:16px;line-height:1.6;color:#4e5968;word-break:keep-all;text-wrap:balance}
+.lock input,.lock button{display:block;width:100%;height:56px;border:0;border-radius:16px;font:600 17px inherit;font-family:inherit}
+.lock input{padding:0 18px;background:#f2f4f6;color:#191f28}.lock button{margin-top:12px;background:#1b64da;color:#fff;font-weight:700;cursor:pointer}.lock button:disabled{opacity:.6}
+.lock input:focus-visible,.lock button:focus-visible{outline:3px solid #90c2ff}#error{min-height:24px;margin-top:12px;font-size:15px;color:#d22030}</style></head>
+<body><main id="lock" class="lock"><form id="form"><h1>비공개 문서입니다</h1><p>전달받은 링크로 접속하거나 비밀번호를 입력해 주세요.</p><input id="pw" type="password" autocomplete="off" placeholder="비밀번호" aria-label="비밀번호" required><button id="submit">열기</button><div id="error" role="alert"></div></form></main>
+<main id="hub" class="hub" hidden></main>
+<main id="view" class="view" hidden><nav id="bar" class="bar"></nav><iframe id="frame" title="선택한 문서"></iframe><div id="wait" class="wait" role="status" hidden></div></main>
+<script>
+const salt='RydZtC3yi/c4ZcoEBA98xg==',base='',extra='/assets/asset-001-01.enc',extraKey='oM+cL+QOcX8TYIeSHOcQ/bGBvFGOUQFj0DjLIg9wyBykp8Wt3SRNmW83we0QUt4vNSDPjPZEdyaaJIFW',store='doc_k_'+salt.slice(0,8);
+const $=id=>document.getElementById(id);
+let hub,docs,pass,docKey,turn=0;
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const load=async url=>{const res=await fetch(url,{cache:'no-cache'});if(!res.ok)throw new Error('FETCH_FAILED');return new Uint8Array(await res.arrayBuffer())};
+const open=async(b,key)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)));
+const text=async(b,key)=>new TextDecoder().decode(await open(b,key));
+const session=(...v)=>{try{if(v.length&&v[0])sessionStorage.setItem(store,v[0]);else if(v.length)sessionStorage.removeItem(store);else{for(const n of Object.keys(sessionStorage))if(n.startsWith('doc_k')&&n!==store)sessionStorage.removeItem(n);return sessionStorage.getItem(store)}}catch{return null}};
+async function unlock(value){
+  const [a,b]=await Promise.all([base?load(base):null,load(extra)]);
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(salt),iterations:250000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const stored=a?JSON.parse(await text(a.slice(16),key)):[];
+  const inner=await crypto.subtle.importKey('raw',await open(bytes(extraKey),key),'AES-GCM',false,['decrypt']);
+  const next=JSON.parse(await text(b,inner));
+  for(const doc of next.docs)if(!doc.html&&!doc.src){const found=stored.find(d=>d.id===doc.id);if(found)doc.html=await text(bytes(found.blob),key)}
+  hub=next;docs=next.docs.filter(d=>d.html||d.src);pass=value;docKey=inner;
+}
+async function show(id){
+  const mine=++turn;
+  const doc=docs.find(d=>d.id===id);
+  $('lock').hidden=true;$('hub').hidden=!!doc;$('view').hidden=!doc;
+  if(!doc){$('frame').removeAttribute('srcdoc');return}
+  $('bar').querySelectorAll('[data-open]').forEach(b=>b.setAttribute('aria-current',b.dataset.open===id));
+  $('wait').hidden=!!doc.html;
+  if(!doc.html){
+    $('frame').removeAttribute('srcdoc');$('wait').textContent='문서를 불러오는 중입니다';
+    try{doc.html=await text(await load(doc.src),docKey)}catch{if(mine===turn)$('wait').textContent='문서를 불러오지 못했습니다. 다시 시도해 주세요.';return}
+    if(mine!==turn)return;
+    $('wait').hidden=true;
+  }
+  $('frame').srcdoc=doc.html;
+}
+function mount(){
+  document.title=hub.title;
+  if(!$('hubcss')){const css=document.createElement('style');css.id='hubcss';css.textContent=hub.css;document.head.append(css)}
+  $('hub').innerHTML=hub.html;
+  $('bar').innerHTML='<button class="home" data-open="">'+hub.back+'</button>';
+  for(const doc of docs){const b=document.createElement('button');b.dataset.open=doc.id;b.textContent=doc.name;$('bar').append(b)}
+  document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.open);scrollTo(0,0)}));
+}
+function share(){
+  const box=$('hub').querySelector('[data-links]');box.hidden=false;
+  for(const item of [{id:'',name:hub.all},...docs]){
+    const row=document.createElement('div'),name=document.createElement('strong'),field=document.createElement('input'),copy=document.createElement('button');
+    name.textContent=item.name;field.readOnly=true;field.setAttribute('aria-label',item.name);
+    field.value=location.origin+location.pathname+'#k='+encodeURIComponent(pass)+(item.id?'&p='+item.id:'');
+    copy.textContent='복사';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(field.value);copy.textContent='복사했어요';setTimeout(()=>copy.textContent='복사',1500)}catch{field.focus();field.select()}});
+    row.append(name,field,copy);box.append(row);
+  }
+}
+async function enter(value,target){
+  $('submit').disabled=true;$('submit').textContent='확인 중';$('error').textContent='';
+  try{
+    await unlock(value);session(value);mount();
+    history.replaceState(null,'',location.pathname);
+    if(target.links)share();show(target.view);
+  }catch(err){
+    session('');$('lock').hidden=false;$('hub').hidden=$('view').hidden=true;
+    $('error').textContent=err.message==='FETCH_FAILED'?'문서를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.':'비밀번호가 올바르지 않습니다.';
+  }
+  $('submit').disabled=false;$('submit').textContent='열기';
+}
+function target(){const p=new URLSearchParams(location.hash.slice(1));return{key:p.get('k'),view:p.get('p')||'',links:p.has('links')}}
+let current=target();
+function start(){current=target();const saved=session(),key=current.key||saved;if(key)enter(key,current)}
+$('form').addEventListener('submit',e=>{e.preventDefault();enter($('pw').value.trim(),current)});
+addEventListener('hashchange',()=>{if(location.hash)start()});
+addEventListener('message',e=>{if(e.source===$('frame').contentWindow&&e.data?.type==='hub-open'&&docs)show(e.data.view)});
+start();
+</script></body></html>
